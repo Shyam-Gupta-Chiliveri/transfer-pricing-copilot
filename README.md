@@ -1,8 +1,10 @@
 # Transfer Pricing Copilot — OECD-Regelwerks-RAG & Benchmarking
 
-**Live public page:** [https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/](https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/)
+**Live demo:** [https://pricing.138.2.179.154.sslip.io](https://pricing.138.2.179.154.sslip.io)
 
-That page is the public face of the bench. The interactive desk runs in Docker.
+**Project page:** [https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/](https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/)
+
+The live demo is the interactive desk, running in Docker on Oracle Cloud (Frankfurt). The project page is the public brief.
 
 The bench walks one controlled group from the function to the file: characterization, method choice, comparable screening, the statutory range, the transaction matrix, and a critic that keeps a paragraph off the page unless it was retrieved. The worked example is the fictional hardening group Härtetechnik AG, so the numbers can be checked.
 
@@ -38,7 +40,7 @@ Docker is the way to open the interactive desk:
 docker compose up --build
 ```
 
-Then open http://127.0.0.1:8510. Stop it with `docker compose down`. Port 8510 is used on the host so this desk does not take 8501 from another local app.
+Then open http://127.0.0.1:8510 on this computer. The public desk is https://pricing.138.2.179.154.sslip.io. Stop the local copy with `docker compose down`. Port 8510 is used on this computer so the desk does not take 8501 from another local app.
 
 Without Docker:
 
@@ -108,7 +110,7 @@ TNMM with net cost plus is used for HTPL because gross mark-ups of hardening pla
 
 ## CV line
 
-> Transfer Pricing Copilot. Local RAG over original study notes on the OECD Transfer Pricing Guidelines 2022, § 1 of the German Foreign Tax Act, and the 2023 administrative principles, with paragraph citations (45/45 top-3 on a published question set). TF-IDF screening of company descriptions and an interquartile margin test on the fictional Härtetechnik case (TNMM, net cost plus). Synthetic bookings. A project, not a client engagement. Public page: https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/
+> Transfer Pricing Copilot. Local RAG over original study notes on the OECD Transfer Pricing Guidelines 2022, § 1 of the German Foreign Tax Act, and the 2023 administrative principles, with paragraph citations (45/45 top-3 on a published question set). TF-IDF screening of company descriptions and an interquartile margin test on the fictional Härtetechnik case (TNMM, net cost plus). Synthetic bookings. A project, not a client engagement. Live demo: https://pricing.138.2.179.154.sslip.io
 
 > Transfer Pricing Copilot – OECD-Regelwerks-RAG & Benchmarking. RAG über eigene Studiennotizen zu den OECD-Verrechnungspreisleitlinien 2022, § 1 AStG und den VWG VP 2023 mit Randnummern (45/45 Top-3 auf dem veröffentlichten Fragensatz). Screening von Unternehmensbeschreibungen (TF-IDF, logistische Regression) und Interquartilstest nach § 1 Abs. 3a AStG am Fall Härtetechnik AG (TNMM, Net Cost Plus). Synthetische Buchungen, kein Mandant.
 
