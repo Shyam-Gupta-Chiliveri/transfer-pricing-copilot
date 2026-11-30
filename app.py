@@ -28,15 +28,15 @@ st.set_page_config(
 TEXT = {
     "de": {
         "kicker": "Portfolio · kein Mandat · keine Steuerberatung",
-        "banner": "Eine Prüfung von der Funktion bis zur Akte. Vergleichsunternehmen werden gescreent, bevor die Bandbreite getestet wird. Eine Randnummer erscheint nur, wenn sie gefunden wurde.",
+        "banner": "Funktion, Peers, Bandbreite, Zitat. Jede Zahl in dieser Akte ist prüfbar.",
         "side_title": "Fall",
         "year": "Prüfungsjahr",
-        "reused_h": "Was eine Prüfung benutzt",
-        "reused": "Funktion, Methode, gescreente Vergleichsunternehmen, eingeengte Bandbreite, Transaktionsmatrix. Der Kritiker hält eine Randnummer von der Seite, die nicht gefunden wurde.",
-        "new_h": "Was neu ist",
-        "new": "OECD-Randnummern, § 1 AStG, Transaktionsmatrix, synthetische Buchungen.",
-        "missing_h": "Was bewusst fehlt",
-        "missing": "Der OECD-Volltext. Er ist urheberrechtlich geschützt und liegt nicht im Repo. Eine eigene Datei können Sie im Reiter Regelwerke hochladen. Sie bleibt in dieser Sitzung.",
+        "reused_h": "Ablauf",
+        "reused": "Funktion → Methode → Peers → Bandbreite → Akte.",
+        "new_h": "Index",
+        "new": "Studiennotizen zu OECD-Randnummern, § 1 AStG und der Matrix.",
+        "missing_h": "Nicht enthalten",
+        "missing": "Der OECD-Volltext. Eine eigene Datei bleibt nur in dieser Sitzung, Reiter Regelwerke.",
         "caption": "Härtetechnik AG ist erfunden. Die Vergleichsunternehmen auch.",
         "bookings": "Buchungen",
         "pl_metric": "HTPL Net Cost Plus",
@@ -44,9 +44,12 @@ TEXT = {
         "high": "Befunde mit Gewicht",
         "tabs": ["Fallakte", "Regelwerke", "Screening", "Margentest", "Transaktionsmatrix", "Evaluation"],
         "chain": "Wertschöpfung",
-        "pl_card": "Lohnfertiger. Härtet nach Rezeptur. Trägt das Energiepreisrisiko nur, wenn der Preis es nicht weitergibt.",
-        "de_card": "Prinzipal. Prozess-Know-how, PPAP, 8D, OEM-Verträge. Restgewinn nach Routinevergütung.",
-        "us_card": "Routinevertrieb. Kein Fertigungs-Know-how. Betriebsmarge, nicht der Markengewinn.",
+        "pl_role": "Lohnfertiger",
+        "de_role": "Prinzipal",
+        "us_role": "Routinevertrieb",
+        "pl_card": "Härtet nach Rezeptur. Energiepreis nur, wenn der Preis ihn nicht weitergibt.",
+        "de_card": "Rezeptur, PPAP, 8D, OEM-Verträge. Restgewinn nach der Routinevergütung.",
+        "us_card": "Kein Fertigungs-Know-how. Betriebsmarge, nicht der Markengewinn.",
         "arrows": "Lizenz HTPL → HTDE · Managementumlage HTUS → HTDE · Darlehen HTDE → HTPL",
         "findings": "Befunde",
         "critic": "Kritiker",
@@ -67,13 +70,13 @@ TEXT = {
         "empty_q": "Bitte eine Frage eingeben.",
         "graph": "Wissensgraph",
         "upload": "Dokument hinzufügen",
-        "upload_help": "PDF, TXT, MD oder XML mit echtem Text. Die Datei bleibt in diesem Browser und wird nicht gespeichert. Ein Foto oder ein Scan ohne Textebene kann nicht zitiert werden, weil das System die Wörter braucht.",
+        "upload_help": "PDF, TXT, MD oder XML mit Text. Bleibt in diesem Browser. Ein Foto ohne Textebene kann nicht zitiert werden.",
         "upload_empty": "In {name} steht kein lesbarer Text. Ein Foto oder ein bildbasierter Scan hat keine Absätze, die man zitieren kann.",
         "upload_big": "{name} ist größer als 8 MB. Bitte einen kürzeren Auszug verwenden.",
         "upload_ok": "{name}: {n} Abschnitte im Index dieser Sitzung.",
         "upload_clear": "Hochgeladene Dateien entfernen",
         "screen_title": "Vergleichbar mit dem polnischen Lohnfertiger?",
-        "screen_lead": "Fünf-Falten-F1 auf den Portfolio-Labels: **{f1}**. Die Tabelle zeigt Out-of-fold-Vorhersagen, nicht die Trainingsmenge als Beweis.",
+        "screen_lead": "Fünf-Falten-F1 **{f1}**. Die Tabelle ist out-of-fold, nicht die Trainingsmenge.",
         "description": "Unternehmensbeschreibung",
         "classify": "Einordnen",
         "empty_desc": "Bitte eine Beschreibung eingeben.",
@@ -99,7 +102,7 @@ TEXT = {
         "chart": "Balken in Prozent. 5,00 liegt in der Bandbreite. 2,00 im Jahr 2025 nicht.",
         "year_col": "Jahr",
         "energy_col": "Energie EUR",
-        "matrix_help": "Spalten nach dem BMF-Merkblatt vom 2. April 2025 zu § 90 Abs. 3 AO. Beim Darlehen unterscheiden sich Volumen und Entgelt. Die Managementumlage hat keinen Vertragsnamen.",
+        "matrix_help": "BMF-Merkblatt 2. April 2025, § 90 Abs. 3 AO. Darlehen: Volumen und Entgelt weichen ab. Managementumlage ohne Vertragsnamen.",
         "eval_title": "Zitiergenauigkeit",
         "q_col": "Frage",
         "hit_col": "Treffer",
@@ -113,25 +116,25 @@ TEXT = {
         "above": "über der Bandbreite",
         "method": "Methode",
         "steps": [
-            ("01", "Charakterisieren", "Wer die Rezeptur besitzt und wer dem Kunden gegenübersteht."),
-            ("02", "Methode wählen", "TNMM, wenn Bruttoaufschläge zwischen Härtereien nicht vergleichbar sind."),
-            ("03", "Peers screenen", "Dieselbe Funktion bleibt im Set. Eine Marke oder ein Prinzipal fällt heraus."),
-            ("04", "Bandbreite testen", "Interquartil und Median nach § 1 Abs. 3a AStG."),
-            ("05", "Dokumentieren", "Matrix: Vertrag, Volumen und Entgelt, auch wenn sie auseinanderfallen."),
-            ("06", "Zitat prüfen", "Der Kritiker lässt nur eine Randnummer stehen, die abgerufen wurde."),
+            ("01", "Charakterisieren", "Rezeptur und Kunde"),
+            ("02", "Methode", "TNMM"),
+            ("03", "Peers", "Gleiche Funktion"),
+            ("04", "Bandbreite", "Quartil, Median"),
+            ("05", "Akte", "Vertrag, Entgelt"),
+            ("06", "Zitat", "Nur gefundene Rn."),
         ],
     },
     "en": {
         "kicker": "Portfolio · no engagement · not tax advice",
-        "banner": "One review, from the function to the file. Peers are screened before the range is tested. A paragraph appears only if it was retrieved.",
+        "banner": "Function, peers, range, citation. Every figure in this file can be checked.",
         "side_title": "Case",
         "year": "Year under review",
-        "reused_h": "What a review uses",
-        "reused": "Function, method, screened peers, the narrowed range, and the transaction matrix. The critic keeps a paragraph that was not retrieved off the page.",
-        "new_h": "What is new",
-        "new": "OECD paragraph numbers, § 1 AStG, the transaction matrix, synthetic bookings.",
-        "missing_h": "What is left out on purpose",
-        "missing": "The full OECD text. It is copyrighted and is not in the repo. You can upload your own file on the Guidelines tab. It stays in this session.",
+        "reused_h": "Path",
+        "reused": "Function → method → peers → range → file.",
+        "new_h": "Index",
+        "new": "Study notes on OECD paragraphs, § 1 AStG, and the matrix.",
+        "missing_h": "Not included",
+        "missing": "The OECD book. Your own file stays in this session, on Guidelines.",
         "caption": "Härtetechnik AG is fictional. So are the peer companies.",
         "bookings": "Bookings",
         "pl_metric": "HTPL net cost plus",
@@ -139,9 +142,12 @@ TEXT = {
         "high": "Material findings",
         "tabs": ["Case file", "Guidelines", "Screening", "Margin test", "Transaction matrix", "Evaluation"],
         "chain": "Value chain",
-        "pl_card": "Contract manufacturer. Hardens to the recipe. Carries energy-price risk only when the price does not pass it on.",
-        "de_card": "Principal. Process know-how, PPAP, 8D, OEM contracts. Residual profit after routine returns.",
-        "us_card": "Limited-risk distributor. No manufacturing know-how. An operating margin, not the brand profit.",
+        "pl_role": "Contract manufacturer",
+        "de_role": "Principal",
+        "us_role": "Limited-risk distributor",
+        "pl_card": "Hardens to the recipe. Energy-price risk only if the price does not pass it on.",
+        "de_card": "Recipe, PPAP, 8D, OEM contracts. Residual profit after routine returns.",
+        "us_card": "No manufacturing know-how. An operating margin, not the brand profit.",
         "arrows": "Royalty HTPL → HTDE · Management charge HTUS → HTDE · Loan HTDE → HTPL",
         "findings": "Findings",
         "critic": "Critic",
@@ -162,13 +168,13 @@ TEXT = {
         "empty_q": "Enter a question first.",
         "graph": "Knowledge graph",
         "upload": "Add a document",
-        "upload_help": "PDF, TXT, MD or XML that contains real text. The file stays in this browser and is not saved. A photo or a scan without a text layer cannot be cited, because the desk needs the words.",
+        "upload_help": "PDF, TXT, MD or XML with real text. Stays in this browser. A photo without a text layer cannot be cited.",
         "upload_empty": "{name} has no readable text. A photo or an image-only scan has no paragraphs to cite.",
         "upload_big": "{name} is larger than 8 MB. Use a shorter extract.",
         "upload_ok": "{name}: {n} sections in this session's index.",
         "upload_clear": "Remove uploaded files",
         "screen_title": "Comparable to the Polish contract manufacturer?",
-        "screen_lead": "Five-fold F1 on the portfolio labels: **{f1}**. The table shows out-of-fold predictions, not the training set treated as proof.",
+        "screen_lead": "Five-fold F1 **{f1}**. The table is out-of-fold, not the training set.",
         "description": "Company description",
         "classify": "Classify",
         "empty_desc": "Enter a description first.",
@@ -194,7 +200,7 @@ TEXT = {
         "chart": "Bars are percent. 5.00 is inside the range. 2.00 in 2025 is not.",
         "year_col": "Year",
         "energy_col": "Energy EUR",
-        "matrix_help": "Columns follow the BMF leaflet of 2 April 2025 on § 90 Abs. 3 AO. For the loan, volume and consideration differ. The management charge has no contract name.",
+        "matrix_help": "BMF leaflet of 2 April 2025, § 90 (3) AO. Loan: volume and consideration differ. Management charge has no contract name.",
         "eval_title": "Citation accuracy",
         "q_col": "Question",
         "hit_col": "Hit",
@@ -208,12 +214,12 @@ TEXT = {
         "above": "above the range",
         "method": "Method",
         "steps": [
-            ("01", "Characterize", "Who owns the recipe, and who faces the customer."),
-            ("02", "Choose the method", "TNMM when gross mark-ups across hardening plants are not comparable."),
-            ("03", "Screen peers", "The same function stays in the set. A brand or a principal drops out."),
-            ("04", "Test the range", "Interquartile narrowing and the median under § 1 (3a) AStG."),
-            ("05", "Document", "The matrix records the contract, the volume, and the consideration, including when they differ."),
-            ("06", "Check the citation", "The critic leaves a paragraph on the page only if it was retrieved."),
+            ("01", "Characterize", "Recipe and customer"),
+            ("02", "Method", "TNMM"),
+            ("03", "Peers", "Same function"),
+            ("04", "Range", "Quartile, median"),
+            ("05", "File", "Contract, price"),
+            ("06", "Citation", "Retrieved only"),
         ],
     },
 }
@@ -240,11 +246,11 @@ def pct(value: float, lang: str) -> str:
     return text
 
 
-def card(title: str, body: str, kind: str = "") -> str:
-    klass = f"card {kind}".strip()
+def party(code: str, place: str, role: str, body: str) -> str:
     return (
-        f"<div class='{klass}'><strong>{html.escape(title)}</strong>"
-        f"{html.escape(body)}</div>"
+        f"<article class='party'><span>{html.escape(code)}</span>"
+        f"<b>{html.escape(place)}</b><em>{html.escape(role)}</em>"
+        f"<p>{html.escape(body)}</p></article>"
     )
 
 
@@ -306,32 +312,49 @@ def index_uploads(files) -> list[dict]:
 st.markdown(
     """
     <style>
-    header[data-testid="stHeader"] {display: none;}
-    .block-container {padding-top: 1.15rem; max-width: 1180px;}
-    h1, h2, h3 {letter-spacing: -0.02em;}
-    .banner {
-        background: #1f1a17; color: #f4f1ea;
-        padding: 1.3rem 1.4rem 1.1rem; border-radius: 14px; margin: 0.2rem 0 0.8rem;
+    header[data-testid="stHeader"], #MainMenu, footer, [data-testid="stDecoration"] {display: none;}
+    .stApp {background: #f4f6f8; color: #1a1d21; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;}
+    .block-container {padding-top: 0.85rem; padding-bottom: 2rem; max-width: 1120px;}
+    h1, h2, h3 {letter-spacing: -0.03em; font-weight: 600;}
+    h2, h3 {font-size: 1.05rem; margin-top: 0.2rem;}
+    section[data-testid="stSidebar"] {background: #fff; border-right: 1px solid #e3e6ea;}
+    section[data-testid="stSidebar"] [data-testid="stMarkdown"] p {font-size: 0.9rem; line-height: 1.4;}
+    .mast {
+        background: #fff; border: 1px solid #e3e6ea; border-top: 3px solid #0b3a5b;
+        padding: 0.85rem 1rem 0.8rem; margin: 0.15rem 0 0.7rem;
     }
-    .banner p {color: #e7d7c4; margin: 0.35rem 0 0;}
-    .kicker {color: #e7b08a; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;}
-    .card {
-        background: white; border: 1px solid #e4d9c8; border-radius: 12px;
-        padding: 0.9rem 1rem; min-height: 148px;
+    .mast h1 {margin: 0.15rem 0 0.2rem; font-size: 1.65rem; color: #1a1d21;}
+    .mast p {margin: 0; color: #3d4654; font-size: 0.98rem;}
+    .kicker {color: #5c6770; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;}
+    .rail {display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; margin: 0 0 0.7rem;}
+    .step {background: #fff; border: 1px solid #e3e6ea; padding: 0.45rem 0.55rem 0.5rem;}
+    .step b {display: block; color: #0b3a5b; font-size: 0.68rem; letter-spacing: 0.08em;}
+    .step span {display: block; margin-top: 0.12rem; font-size: 0.86rem; color: #1a1d21;}
+    .chain {display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin: 0.2rem 0 0.35rem;}
+    .party {background: #fff; border: 1px solid #e3e6ea; padding: 0.7rem 0.8rem 0.75rem;}
+    .party span {color: #0b3a5b; font-size: 0.72rem; letter-spacing: 0.12em; font-weight: 650;}
+    .party b {display: block; font-size: 1.02rem; margin: 0.1rem 0;}
+    .party em {display: block; color: #5c6770; font-style: normal; font-size: 0.78rem; margin-bottom: 0.35rem;}
+    .party p {margin: 0; font-size: 0.9rem; line-height: 1.35;}
+    .sheet {background: #fff; border: 1px solid #e3e6ea; border-left: 3px solid #0b3a5b; padding: 0.65rem 0.85rem 0.4rem; margin: 0 0 0.45rem;}
+    .sheet strong {display: block; margin-bottom: 0.25rem; font-size: 0.95rem;}
+    .sheet .line {display: grid; grid-template-columns: 12.5rem 1fr; gap: 0.15rem 0.8rem; padding: 0.28rem 0; border-top: 1px solid #eef1f4; font-size: 0.9rem;}
+    .sheet .line span:first-child {color: #5c6770;}
+    .warn {border-left-color: #8a3b12;}
+    .ok {border-left-color: #1f6b4a;}
+    .mid {border-left-color: #8a6a12;}
+    .critic {margin: 0.1rem 0 0.4rem; padding: 0;}
+    .critic li {list-style: none; background: #fff; border: 1px solid #e3e6ea; border-left: 3px solid #0b3a5b; padding: 0.45rem 0.7rem; margin: 0 0 0.35rem; font-size: 0.9rem; line-height: 1.4;}
+    div[data-testid="stMetric"] {background: #fff; border: 1px solid #e3e6ea; border-top: 3px solid #0b3a5b; padding: 0.55rem 0.75rem 0.35rem;}
+    div[data-testid="stMetricLabel"] {font-size: 0.75rem; color: #5c6770;}
+    div[data-testid="stMetricValue"] {font-variant-numeric: tabular-nums; letter-spacing: -0.03em;}
+    div[data-testid="stMetricDelta"] {color: #3d4654;}
+    .stTabs [data-baseweb="tab-list"] {gap: 0.15rem; border-bottom: 1px solid #e3e6ea;}
+    .stTabs [data-baseweb="tab"] {font-size: 0.86rem; padding: 0.4rem 0.7rem;}
+    @media (max-width: 800px) {
+      .rail, .chain {grid-template-columns: 1fr 1fr;}
+      .sheet .line {grid-template-columns: 1fr;}
     }
-    .card strong {display: block; margin-bottom: 0.45rem;}
-    .sheet {min-height: 0;}
-    .sheet .line {display: grid; grid-template-columns: 13.5rem 1fr; gap: 0.35rem 1rem; padding: 0.22rem 0; border-top: 1px solid #f0e6d8; font-size: 0.95rem;}
-    .sheet .line span:first-child {color: #6d5f54;}
-    .warn {border-left: 4px solid #9a3412;}
-    .ok {border-left: 4px solid #3f6212;}
-    .mid {border-left: 4px solid #a16207;}
-    .arrow {text-align: center; font-size: 1.4rem; padding-top: 2.2rem; color: #9a3412;}
-    .steps {display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin: 0 0 0.95rem;}
-    .step {background: white; border: 1px solid #e4d9c8; border-radius: 12px; padding: 0.7rem 0.75rem;}
-    .step b {display: block; color: #9a3412; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.2rem;}
-    @media (max-width: 700px) { .steps {grid-template-columns: 1fr;} }
-    div[data-testid="stSegmentedControl"] {margin-top: 0.15rem;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -358,22 +381,22 @@ S = TEXT[lang]
 
 st.markdown(
     f"""
-    <div class="banner">
+    <div class="mast">
       <div class="kicker">{html.escape(S['kicker'])}</div>
-      <h1 style="margin:0.2rem 0 0; color:#f4f1ea;">Transfer Pricing Copilot</h1>
+      <h1>Transfer Pricing Copilot</h1>
       <p>{html.escape(S['banner'])}</p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 steps_html = "".join(
-    f"<div class='step'><b>{html.escape(number)} {html.escape(title)}</b>{html.escape(body)}</div>"
+    f"<div class='step'><b>{html.escape(number)}</b><span>{html.escape(title)}</span>{html.escape(body)}</div>"
     for number, title, body in S["steps"]
 )
-st.markdown(f"<div class='steps'>{steps_html}</div>", unsafe_allow_html=True)
+st.markdown(f"<div class='rail'>{steps_html}</div>", unsafe_allow_html=True)
 
 with st.sidebar:
-    st.header(S["side_title"])
+    st.markdown(f"<div class='kicker'>{html.escape(S['side_title'])}</div>", unsafe_allow_html=True)
     year = st.selectbox(S["year"], [2025, 2024, 2023], index=0, key="review_year")
     st.markdown(f"**{S['reused_h']}**\n\n{S['reused']}")
     st.markdown(f"**{S['new_h']}**\n\n{S['new']}")
@@ -387,8 +410,18 @@ lage = {"inside": S["inside"], "below": S["below"], "above": S["above"]}
 
 metric_cols = st.columns(4)
 metric_cols[0].metric(S["bookings"], f"{case['ledger_rows']}")
-metric_cols[1].metric(S["pl_metric"], pct(assessment["htpl"]["net_cost_plus"], lang))
-metric_cols[2].metric(S["us_metric"], pct(assessment["htus"]["operating_margin"], lang))
+metric_cols[1].metric(
+    S["pl_metric"],
+    pct(assessment["htpl"]["net_cost_plus"], lang),
+    delta=lage[assessment["htpl_position"]],
+    delta_color="off",
+)
+metric_cols[2].metric(
+    S["us_metric"],
+    pct(assessment["htus"]["operating_margin"], lang),
+    delta=lage[assessment["htus_position"]],
+    delta_color="off",
+)
 metric_cols[3].metric(S["high"], high)
 
 tabs = st.tabs(S["tabs"])
@@ -396,17 +429,13 @@ tab_case, tab_rag, tab_screen, tab_margin, tab_matrix, tab_eval = tabs
 
 with tab_case:
     st.subheader(S["chain"])
-    left, arrow_1, mid, arrow_2, right = st.columns([3, 0.4, 3, 0.4, 3])
-    with left:
-        st.markdown(card("HTPL · Polen" if lang == "de" else "HTPL · Poland", S["pl_card"]), unsafe_allow_html=True)
-    with arrow_1:
-        st.markdown("<div class='arrow'>→</div>", unsafe_allow_html=True)
-    with mid:
-        st.markdown(card("HTDE · Stuttgart", S["de_card"]), unsafe_allow_html=True)
-    with arrow_2:
-        st.markdown("<div class='arrow'>→</div>", unsafe_allow_html=True)
-    with right:
-        st.markdown(card("HTUS · Detroit", S["us_card"]), unsafe_allow_html=True)
+    place_pl = "Polen" if lang == "de" else "Poland"
+    chain = (
+        party("HTPL", place_pl, S["pl_role"], S["pl_card"])
+        + party("HTDE", "Stuttgart", S["de_role"], S["de_card"])
+        + party("HTUS", "Detroit", S["us_role"], S["us_card"])
+    )
+    st.markdown(f"<div class='chain'>{chain}</div>", unsafe_allow_html=True)
     st.caption(S["arrows"])
     if lang == "en":
         st.caption(case["far"]["case_en"])
@@ -422,8 +451,8 @@ with tab_case:
 
     st.subheader(S["critic"])
     critic_notes = case["critic"]["notes_en"] if lang == "en" else case["critic"]["notes"]
-    for note in critic_notes:
-        st.write("· " + note)
+    items = "".join(f"<li>{html.escape(note)}</li>" for note in critic_notes)
+    st.markdown(f"<ul class='critic'>{items}</ul>", unsafe_allow_html=True)
 
     with st.expander(S["far"]):
         for profile in case["far"]["profiles"]:
@@ -537,33 +566,36 @@ with tab_screen:
 
 with tab_margin:
     st.subheader(f"TNMM {year}")
+    htpl_rows = [
+        (S["sales"], money(assessment["htpl"]["revenue"], lang)),
+        (S["mfg"], money(assessment["htpl"]["manufacturing_costs"], lang)),
+        (S["op"], money(assessment["htpl"]["operating_profit_before_royalty"], lang)),
+        (S["indicator"], pct(assessment["htpl"]["net_cost_plus"], lang)),
+        (S["position"], lage[assessment["htpl_position"]]),
+        (S["range"], f"{pct(assessment['cm_range']['low'], lang)} – {pct(assessment['cm_range']['high'], lang)}"),
+        (S["median"], pct(assessment["cm_range"]["median"], lang)),
+    ]
+    if assessment["htpl_adjustment"]:
+        htpl_rows.append((S["gap"], money(assessment["htpl_adjustment"]["profit_eur"], lang)))
+    htus_rows = [
+        (S["oem_sales"], money(assessment["htus"]["revenue"], lang)),
+        (S["op_us"], money(assessment["htus"]["operating_profit"], lang)),
+        (S["indicator"], pct(assessment["htus"]["operating_margin"], lang)),
+        (S["position"], lage[assessment["htus_position"]]),
+        (S["range"], f"{pct(assessment['lrd_range']['low'], lang)} – {pct(assessment['lrd_range']['high'], lang)}"),
+        (S["median"], pct(assessment["lrd_range"]["median"], lang)),
+    ]
+    if assessment["htus"]["berry_ratio"] is not None:
+        berry = f"{assessment['htus']['berry_ratio']:.2f}"
+        if lang == "de":
+            berry = berry.replace(".", ",")
+        htus_rows.append(("Berry Ratio", berry))
+    us_name = "Betriebsmarge" if lang == "de" else "Operating margin"
     left, right = st.columns(2)
     with left:
-        st.markdown("**HTPL · Net Cost Plus**")
-        st.write(f"{S['sales']}: {money(assessment['htpl']['revenue'], lang)}")
-        st.write(f"{S['mfg']}: {money(assessment['htpl']['manufacturing_costs'], lang)}")
-        st.write(f"{S['op']}: {money(assessment['htpl']['operating_profit_before_royalty'], lang)}")
-        st.write(f"{S['indicator']}: {pct(assessment['htpl']['net_cost_plus'], lang)} · {S['position']}: {lage[assessment['htpl_position']]}")
-        st.write(
-            f"{S['range']} {pct(assessment['cm_range']['low'], lang)} – {pct(assessment['cm_range']['high'], lang)}, "
-            f"{S['median']} {pct(assessment['cm_range']['median'], lang)}."
-        )
-        if assessment["htpl_adjustment"]:
-            st.write(f"{S['gap']}: {money(assessment['htpl_adjustment']['profit_eur'], lang)}")
+        st.markdown(workpaper("HTPL · Net Cost Plus", htpl_rows, SEVERITY.get("high" if assessment["htpl_position"] != "inside" else "ok", "ok")), unsafe_allow_html=True)
     with right:
-        st.markdown("**HTUS · " + ("Betriebsmarge" if lang == "de" else "Operating margin") + "**")
-        st.write(f"{S['oem_sales']}: {money(assessment['htus']['revenue'], lang)}")
-        st.write(f"{S['op_us']}: {money(assessment['htus']['operating_profit'], lang)}")
-        st.write(f"{S['indicator']}: {pct(assessment['htus']['operating_margin'], lang)} · {S['position']}: {lage[assessment['htus_position']]}")
-        st.write(
-            f"{S['range']} {pct(assessment['lrd_range']['low'], lang)} – {pct(assessment['lrd_range']['high'], lang)}, "
-            f"{S['median']} {pct(assessment['lrd_range']['median'], lang)}."
-        )
-        if assessment["htus"]["berry_ratio"] is not None:
-            berry = f"{assessment['htus']['berry_ratio']:.2f}"
-            if lang == "de":
-                berry = berry.replace(".", ",")
-            st.write(f"Berry Ratio: {berry}")
+        st.markdown(workpaper(f"HTUS · {us_name}", htus_rows, SEVERITY.get("high" if assessment["htus_position"] != "inside" else "ok", "ok")), unsafe_allow_html=True)
 
     st.markdown(f"**{S['history']}**")
     history = [

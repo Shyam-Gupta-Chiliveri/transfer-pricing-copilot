@@ -3,10 +3,10 @@ headless = true
 
 [theme]
 base = "light"
-primaryColor = "#9a3412"
-backgroundColor = "#f4f1ea"
-secondaryBackgroundColor = "#efe8dc"
-textColor = "#1f1a17"
+primaryColor = "#0b3a5b"
+backgroundColor = "#f4f6f8"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1a1d21"
 font = "sans serif"
 
 [browser]
