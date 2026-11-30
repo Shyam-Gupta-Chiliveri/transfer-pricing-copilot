@@ -4,7 +4,7 @@
 
 **Project page:** [https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/](https://shyam-gupta-chiliveri.github.io/transfer-pricing-copilot/)
 
-The live demo is the interactive desk, running in Docker on Oracle Cloud (Frankfurt). The project page is the public brief.
+The live demo is the interactive desk, an HTML page served from Docker on Oracle Cloud (Frankfurt). The project page is the public brief.
 
 The bench walks one controlled group from the function to the file: characterization, method choice, comparable screening, the statutory range, the transaction matrix, and a critic that keeps a paragraph off the page unless it was retrieved. The worked example is the fictional hardening group Härtetechnik AG, so the numbers can be checked.
 
@@ -40,7 +40,7 @@ Docker is the way to open the interactive desk:
 docker compose up --build
 ```
 
-Then open http://127.0.0.1:8510 on this computer. The public desk is https://pricing.138.2.179.154.sslip.io. Stop the local copy with `docker compose down`. Port 8510 is used on this computer so the desk does not take 8501 from another local app.
+Then open http://127.0.0.1:8510 on this computer. The public desk is https://pricing.138.2.179.154.sslip.io. Stop the local copy with `docker compose down`. Port 8510 is used on this computer so the desk does not take 8501 from another local app. The page is HTML. Python only answers the case, the question, and the screening.
 
 Without Docker:
 
@@ -49,7 +49,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pytest
-streamlit run app.py
+python serve.py
 ```
 
 No API key. Answers are composed from the retrieved notes. The critic checks that every citation was actually retrieved.
@@ -119,7 +119,8 @@ Say it is a project. The people who read this file for a living will ask why TNM
 ## Layout
 
 ```
-app.py                          Streamlit desk
+web/                           HTML desk
+serve.py                        case API for the page
 tp_copilot/agents/              router, RAG, graph, screening, margins, FAR, critic
 tp_copilot/knowledge/notes.py   study notes with paragraph ids
 tp_copilot/ingest/chunker.py    paragraph splitter for local files

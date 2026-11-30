@@ -10,6 +10,15 @@ from tp_copilot.retrieval.store import get_store
 from tp_copilot.knowledge.graph import query_graph
 
 
+def test_case_payload_is_ready_for_the_html_desk():
+    from serve import case_payload
+
+    payload = case_payload(2025)
+    assert payload["ledger_rows"] == 612
+    assert payload["findings"][0]["rows"][0][0]
+    assert payload["matrix"][0]["leistungserbringer"]
+
+
 def test_paragraph_chunker_keeps_numbers():
     text = (
         "1.6. The arm's length principle is the comparison with independents in this sample note.\n"

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transfer Pricing Copilot</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="rail">
+    <div class="mark">
+      <span>Transfer Pricing</span>
+      <strong>Copilot</strong>
+    </div>
+    <p class="rail-kicker" id="rail-kicker">Portfolio · kein Mandat</p>
+    <div class="year" id="years" role="group" aria-label="Year"></div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <p class="rail-foot" id="rail-foot"></p>
+  </aside>
+  <div class="workspace">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 id="title">Transfer Pricing Copilot</h1>
+        <p class="lead" id="lead"></p>
+      </div>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="lang-de" aria-pressed="true">Deutsch</button>
+        <button type="button" id="lang-en" aria-pressed="false">English</button>
+      </div>
+    </header>
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
