@@ -1,225 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transfer Pricing Copilot</title>
-  <meta name="description" content="A transfer-pricing workbench: functional analysis, comparable screening, the statutory range, and a citation only when the paragraph was retrieved.">
-  <style>
-    :root {
-      --ink: #1c1714;
-      --paper: #f3efe6;
-      --card: #fffdf9;
-      --line: #e3d6c4;
-      --accent: #9a3412;
-      --muted: #6d5f54;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 17px/1.55 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    }
-    a { color: inherit; }
-    .nav {
-      position: sticky; top: 0; z-index: 2;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      padding: 0.85rem 6vw;
-      background: rgba(243, 239, 230, 0.92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(8px);
-    }
-    .brand { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 650; letter-spacing: -0.03em; text-decoration: none; }
-    .nav-links { display: flex; align-items: center; gap: 1.1rem; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.92rem; }
-    .nav-links a { text-decoration: none; color: var(--muted); }
-    .nav-links a.keep { color: var(--ink); font-weight: 650; }
-    .nav-links a:hover { color: var(--ink); }
-    .langs { display: flex; border: 1px solid #d7cbb8; border-radius: 999px; overflow: hidden; background: white; }
-    .langs button { border: 0; background: transparent; padding: 0.32rem 0.75rem; font: inherit; cursor: pointer; }
-    .langs button[aria-pressed="true"] { background: var(--ink); color: #f4f1ea; }
-    .hero { padding: 4.2rem 6vw 2.2rem; max-width: 1180px; }
-    .kicker { color: var(--accent); font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; }
-    h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.95; letter-spacing: -0.045em; margin: 0.45rem 0 1rem; font-weight: 560; max-width: 16ch; }
-    .lead { max-width: 42rem; font-size: 1.2rem; margin: 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.5rem; font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
-    .actions a { text-decoration: none; border-radius: 999px; padding: 0.6rem 1rem; }
-    .primary { background: var(--ink); color: #f4f1ea; }
-    .secondary { border: 1px solid #cbbba6; }
-    section { padding: 1.2rem 6vw 2.4rem; max-width: 1180px; }
-    h2 { font-size: 2rem; letter-spacing: -0.03em; margin: 0 0 0.8rem; font-weight: 560; }
-    .grid6, .grid3, .grid2 { display: grid; gap: 0.75rem; }
-    .grid6 { grid-template-columns: repeat(3, 1fr); }
-    .grid3 { grid-template-columns: repeat(4, 1fr); }
-    .grid2 { grid-template-columns: 1.1fr 0.9fr; align-items: start; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.05rem; }
-    .card b { display: block; font-family: "Segoe UI", Helvetica, Arial, sans-serif; margin-bottom: 0.3rem; }
-    .num { color: var(--accent); font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.75rem; letter-spacing: 0.12em; }
-    .metric span { display: block; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.85rem; }
-    .metric strong { font-size: 1.8rem; letter-spacing: -0.04em; }
-    .finding { border-left: 4px solid var(--accent); margin-top: 0.75rem; }
-    .sheet .line { display: grid; grid-template-columns: 14rem 1fr; gap: 0.25rem 1rem; padding: 0.22rem 0; border-top: 1px solid #f0e6d8; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.95rem; }
-    .sheet .line span:first-child { color: var(--muted); }
-    .note { color: var(--muted); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #efe6d8; padding: 0.12rem 0.4rem; border-radius: 6px; }
-    footer { padding: 1rem 6vw 2.5rem; color: var(--muted); font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 0.92rem; }
-    @media (max-width: 900px) {
-      .grid6, .grid3, .grid2 { grid-template-columns: 1fr; }
-      .nav-links a:not(.keep) { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="#top">Transfer Pricing Copilot</a>
-    <div class="nav-links">
-        <a class="keep" href="https://pricing.138.2.179.154.sslip.io" id="nav-app">Live demo</a>
-      <a href="#method" id="nav-method">Method</a>
-      <a href="#analysis" id="nav-analysis">Analysis</a>
-      <a href="#use" id="nav-use">Use</a>
+  <aside class="rail">
+    <div class="mark">
+      <span>Transfer Pricing</span>
+      <strong>Copilot</strong>
+    </div>
+    <p class="rail-kicker" id="rail-kicker">Portfolio · kein Mandat</p>
+    <div class="year" id="years" role="group" aria-label="Year"></div>
+    <nav id="nav" aria-label="Sections"></nav>
+    <p class="rail-foot" id="rail-foot"></p>
+  </aside>
+  <div class="workspace">
+    <header class="top">
+      <div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 id="title">Transfer Pricing Copilot</h1>
+        <p class="lead" id="lead"></p>
+      </div>
       <div class="langs" role="group" aria-label="Language">
-        <button type="button" id="de" aria-pressed="false">Deutsch</button>
-        <button type="button" id="en" aria-pressed="true">English</button>
+        <button type="button" id="lang-de" aria-pressed="true">Deutsch</button>
+        <button type="button" id="lang-en" aria-pressed="false">English</button>
       </div>
-    </div>
-  </header>
-  <main id="top">
-    <div class="hero">
-      <div class="kicker" id="kicker">Portfolio · no engagement · not tax advice</div>
-      <h1 id="title">A review, from the function to the file.</h1>
-      <p class="lead" id="lead">Peers are screened before a range is trusted. A paragraph is shown only when it was retrieved. The worked example is one fictional hardening group, so every number on this page can be checked.</p>
-      <div class="actions">
-        <a class="primary" href="https://pricing.138.2.179.154.sslip.io" id="open-app">Live demo</a>
-        <a class="secondary" href="https://github.com/Shyam-Gupta-Chiliveri/transfer-pricing-copilot" id="repo">GitHub repository</a>
-        <a class="secondary" href="#analysis" id="see">See the 2025 analysis</a>
-      </div>
-    </div>
-    <section id="method">
-      <h2 id="h-method">What the bench actually does</h2>
-      <div class="grid6">
-        <article class="card"><span class="num">01</span><b id="s1t">Characterize</b><span id="s1b">Who owns the recipe, and who faces the customer.</span></article>
-        <article class="card"><span class="num">02</span><b id="s2t">Choose the method</b><span id="s2b">TNMM when gross mark-ups across hardening plants are not comparable.</span></article>
-        <article class="card"><span class="num">03</span><b id="s3t">Screen peers</b><span id="s3b">The same function stays in the set. A brand or a principal drops out.</span></article>
-        <article class="card"><span class="num">04</span><b id="s4t">Test the range</b><span id="s4b">Interquartile narrowing, then the median under § 1 (3a) AStG.</span></article>
-        <article class="card"><span class="num">05</span><b id="s5t">Document</b><span id="s5b">Contract, volume, and consideration, including when they differ.</span></article>
-        <article class="card"><span class="num">06</span><b id="s6t">Check the citation</b><span id="s6b">The critic leaves a paragraph on the page only if it was retrieved.</span></article>
-      </div>
-    </section>
-    <section id="analysis">
-      <h2 id="h-analysis">The 2025 file, in one view</h2>
-      <p class="note" id="analysis-note">Härtetechnik AG is invented, and so are the peers. In 2023 and 2024 the Polish net cost plus is 5.00% and inside the range. In 2025 the furnace energy rises and the price does not follow.</p>
-      <div class="grid3" style="margin: 1rem 0;">
-        <article class="card metric"><span id="m1">Bookings</span><strong>612</strong></article>
-        <article class="card metric"><span id="m2">HTPL net cost plus</span><strong>2.00%</strong></article>
-        <article class="card metric"><span id="m3">HTUS operating margin</span><strong>10.17%</strong></article>
-        <article class="card metric"><span id="m4">Material findings</span><strong>3</strong></article>
-      </div>
-      <div id="sheets"></div>
-    </section>
-    <section id="use">
-      <div class="grid2">
-        <div>
-          <h2 id="h-use">How a team would use the bench</h2>
-          <p id="use-body">Open a year. Read the function before the margin. Screen a new company description against the contract-manufacturer profile. Ask a guideline question and see the paragraph, the graph edge, and the critic on the same page. Add a text extract for that session if the note you need is not already in the index. The OECD book itself stays out of the repository.</p>
-        </div>
-        <article class="card">
-          <b id="h-run">Open the live demo</b>
-          <p><a href="https://pricing.138.2.179.154.sslip.io">https://pricing.138.2.179.154.sslip.io</a></p>
-          <p><code>docker compose up --build</code></p>
-          <p id="run-body">The link opens the desk on this computer, after Docker is running. English and Deutsch are at the top. Citation accuracy on the 45 published questions is 45/45. Screening five-fold F1 on the portfolio labels is about 94%.</p>
-        </article>
-      </div>
-    </section>
-  </main>
-  <footer id="foot">Designed case, synthetic bookings, original study notes. Not a client file and not tax advice.</footer>
-  <script>
-    const copy = {
-      en: {
-        kicker: "Portfolio · no engagement · not tax advice",
-        title: "A review, from the function to the file.",
-        lead: "Peers are screened before a range is trusted. A paragraph is shown only when it was retrieved. The worked example is one fictional hardening group, so every number on this page can be checked.",
-        openApp: "Live demo", repo: "GitHub repository", see: "See the 2025 analysis",
-        navApp: "Live demo", navMethod: "Method", navAnalysis: "Analysis", navUse: "Use",
-        hMethod: "What the bench actually does",
-        s1t: "Characterize", s1b: "Who owns the recipe, and who faces the customer.",
-        s2t: "Choose the method", s2b: "TNMM when gross mark-ups across hardening plants are not comparable.",
-        s3t: "Screen peers", s3b: "The same function stays in the set. A brand or a principal drops out.",
-        s4t: "Test the range", s4b: "Interquartile narrowing, then the median under § 1 (3a) AStG.",
-        s5t: "Document", s5b: "Contract, volume, and consideration, including when they differ.",
-        s6t: "Check the citation", s6b: "The critic leaves a paragraph on the page only if it was retrieved.",
-        hAnalysis: "The 2025 file, in one view",
-        analysisNote: "Härtetechnik AG is invented, and so are the peers. In 2023 and 2024 the Polish net cost plus is 5.00% and inside the range. In 2025 the furnace energy rises and the price does not follow.",
-        m1: "Bookings", m2: "HTPL net cost plus", m3: "HTUS operating margin", m4: "Material findings",
-        sheets: [
-          ["HTPL net cost plus 2.00% is below the range", [["Tested party","HTPL"],["Indicator","Net cost plus"],["Result","2.00%"],["Range","4.20% – 6.80%"],["Median","5.40%"],["Position","below"],["Adjustment","€272,000 more operating profit"],["Source","§ 1 (3a) AStG; OECD TPG paras. 2.64 and 3.60"]]],
-          ["HTUS operating margin 10.17% is above the range", [["Tested party","HTUS"],["Indicator","Operating margin"],["Result","10.17%"],["Range","2.10% – 3.90%"],["Median","3.00%"],["Position","above"],["Point","Residual profit belongs to the principal"],["Source","OECD TPG paras. 2.64 and 3.62"]]],
-          ["A royalty does not sit with the contract manufacturer", [["Payer","HTPL"],["Recipient","HTDE"],["Royalty","€80,000"],["Profile","Contract manufacturer, only for HTDE"],["Contract on the management charge","blank"],["Loan volume / interest","€2,000,000 / €20,000"],["Source","§ 1 (3c) AStG; § 90 (3) AO"]]]
-        ],
-        hUse: "How a team would use the bench",
-        useBody: "Open a year. Read the function before the margin. Screen a new company description against the contract-manufacturer profile. Ask a guideline question and see the paragraph, the graph edge, and the critic on the same page. Add a text extract for that session if the note you need is not already in the index. The OECD book itself stays out of the repository.",
-        hRun: "Open the live demo",
-        runBody: "The live demo runs in Docker on Oracle Cloud. English and Deutsch are at the top. Citation accuracy on the 45 published questions is 45/45. Screening five-fold F1 on the portfolio labels is about 94%.",
-        foot: "Designed case, synthetic bookings, original study notes. Not a client file and not tax advice."
-      },
-      de: {
-        kicker: "Portfolio · kein Mandat · keine Steuerberatung",
-        title: "Eine Prüfung, von der Funktion bis zur Akte.",
-        lead: "Vergleichsunternehmen werden gescreent, bevor eine Bandbreite gilt. Eine Randnummer erscheint nur, wenn sie gefunden wurde. Das Beispiel ist ein erfundener Härtereikonzern, damit jede Zahl auf dieser Seite prüfbar ist.",
-        openApp: "Live-Demo", repo: "GitHub-Repository", see: "Die Analyse 2025",
-        navApp: "Live-Demo", navMethod: "Methode", navAnalysis: "Analyse", navUse: "Nutzen",
-        hMethod: "Was die Werkbank tut",
-        s1t: "Charakterisieren", s1b: "Wer die Rezeptur besitzt und wer dem Kunden gegenübersteht.",
-        s2t: "Methode wählen", s2b: "TNMM, wenn Bruttoaufschläge zwischen Härtereien nicht vergleichbar sind.",
-        s3t: "Peers screenen", s3b: "Dieselbe Funktion bleibt im Set. Eine Marke oder ein Prinzipal fällt heraus.",
-        s4t: "Bandbreite testen", s4b: "Interquartil, dann der Median nach § 1 Abs. 3a AStG.",
-        s5t: "Dokumentieren", s5b: "Vertrag, Volumen und Entgelt, auch wenn sie auseinanderfallen.",
-        s6t: "Zitat prüfen", s6b: "Der Kritiker lässt eine Randnummer nur stehen, wenn sie abgerufen wurde.",
-        hAnalysis: "Die Akte 2025, in einem Blick",
-        analysisNote: "Härtetechnik AG ist erfunden, die Vergleichsunternehmen auch. 2023 und 2024 liegt die polnische Nettokostenaufschlagsmarge bei 5,00 % in der Bandbreite. 2025 steigen die Energiekosten der Öfen, der Preis nicht.",
-        m1: "Buchungen", m2: "HTPL Net Cost Plus", m3: "HTUS Betriebsmarge", m4: "Befunde mit Gewicht",
-        sheets: [
-          ["HTPL Net Cost Plus 2,00 % liegt unter der Bandbreite", [["Geprüft","HTPL"],["Kennzahl","Net Cost Plus"],["Ergebnis","2,00 %"],["Bandbreite","4,20 % – 6,80 %"],["Median","5,40 %"],["Lage","unter"],["Berichtigung","272.000 € zusätzliches operatives Ergebnis"],["Quelle","§ 1 Abs. 3a AStG; OECD-VPL Rn. 2.64 und 3.60"]]],
-          ["HTUS Betriebsmarge 10,17 % liegt über der Bandbreite", [["Geprüft","HTUS"],["Kennzahl","Betriebsmarge"],["Ergebnis","10,17 %"],["Bandbreite","2,10 % – 3,90 %"],["Median","3,00 %"],["Lage","über"],["Punkt","Restgewinn gehört zum Prinzipal"],["Quelle","OECD-VPL Rn. 2.64 und 3.62"]]],
-          ["Lizenz und Lohnfertiger-Charakterisierung passen nicht zusammen", [["Zahler","HTPL"],["Empfänger","HTDE"],["Lizenz","80.000 €"],["Profil","Lohnfertiger, nur für HTDE"],["Vertrag der Managementumlage","leer"],["Darlehensvolumen / Zinsen","2.000.000 € / 20.000 €"],["Quelle","§ 1 Abs. 3c AStG; § 90 Abs. 3 AO"]]]
-        ],
-        hUse: "Wie ein Team die Werkbank benutzt",
-        useBody: "Ein Jahr öffnen. Die Funktion vor der Marge lesen. Eine neue Unternehmensbeschreibung gegen das Lohnfertigerprofil screenen. Eine Frage an die Regelwerke stellen und Randnummer, Graphkante und Kritiker auf derselben Seite sehen. Einen Textauszug für diese Sitzung hinzufügen, wenn die Notiz noch nicht im Index steht. Der OECD-Volltext bleibt außerhalb des Repository.",
-        hRun: "Die Live-Demo öffnen",
-        runBody: "Die Live-Demo läuft in Docker auf Oracle Cloud. Deutsch und English stehen oben. Die Zitiergenauigkeit auf den 45 veröffentlichten Fragen ist 45/45. Das Screening erreicht auf den Portfolio-Labels etwa 94 % Fünf-Falten-F1.",
-        foot: "Konstruierter Fall, synthetische Buchungen, eigene Studiennotizen. Keine Mandantenakte und keine Steuerberatung."
-      }
-    };
-    const map = {
-      kicker: "kicker", title: "title", lead: "lead", openApp: "open-app", repo: "repo", see: "see",
-      navApp: "nav-app", navMethod: "nav-method", navAnalysis: "nav-analysis", navUse: "nav-use",
-      hMethod: "h-method",
-      s1t: "s1t", s1b: "s1b", s2t: "s2t", s2b: "s2b", s3t: "s3t", s3b: "s3b",
-      s4t: "s4t", s4b: "s4b", s5t: "s5t", s5b: "s5b", s6t: "s6t", s6b: "s6b",
-      hAnalysis: "h-analysis", analysisNote: "analysis-note",
-      m1: "m1", m2: "m2", m3: "m3", m4: "m4",
-      hUse: "h-use", useBody: "use-body", hRun: "h-run", runBody: "run-body", foot: "foot"
-    };
-    function escapeText(value) {
-      return value.replace(/[&<>]/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
-    }
-    function renderSheets(lang) {
-      document.getElementById("sheets").innerHTML = copy[lang].sheets.map(([title, rows]) => {
-        const lines = rows.map(([label, value]) => `<div class="line"><span>${escapeText(label)}</span><span>${escapeText(value)}</span></div>`).join("");
-        return `<article class="card finding sheet"><b>${escapeText(title)}</b>${lines}</article>`;
-      }).join("");
-    }
-    function setLang(lang) {
-      const text = copy[lang];
-      Object.entries(map).forEach(([key, id]) => { document.getElementById(id).textContent = text[key]; });
-      renderSheets(lang);
-      document.documentElement.lang = lang;
-      document.getElementById("en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-      document.getElementById("de").setAttribute("aria-pressed", lang === "de" ? "true" : "false");
-    }
-    document.getElementById("en").addEventListener("click", () => setLang("en"));
-    document.getElementById("de").addEventListener("click", () => setLang("de"));
-    renderSheets("en");
-  </script>
+    </header>
+    <section class="kpis" id="kpis" aria-live="polite"></section>
+    <section class="panel" id="panel" aria-live="polite"></section>
+  </div>
+  <script src="data.js"></script>
+  <script src="local-api.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
